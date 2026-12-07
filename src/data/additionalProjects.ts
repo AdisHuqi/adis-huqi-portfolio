@@ -23,12 +23,16 @@ export const additionalProjects: Project[] = [
     accent: "violet",
     gallery: [
       {
-        title: "Project overview",
-        description: "Cover from the public project repository.",
+        title: "Booking desk",
+        description: "The Python application running locally with demonstration screenings and bookings.",
         images: [
           {
-            src: "/images/project-covers/cinema-booking.webp",
-            alt: "Cinema seating chart"
+            src: "/images/project-screenshots/cinema-desk.webp",
+            alt: "Booking desk with screening, reservation and seat availability forms"
+          },
+          {
+            src: "/images/project-screenshots/cinema-screenings.webp",
+            alt: "Screenings table showing capacity, reserved seats and availability"
           }
         ]
       }
@@ -56,12 +60,16 @@ export const additionalProjects: Project[] = [
     accent: "cyan",
     gallery: [
       {
-        title: "Project overview",
-        description: "Cover from the public project repository.",
+        title: "Rendered scene",
+        description: "Two camera views captured from the C++ application\u2019s OpenGL framebuffer.",
         images: [
           {
-            src: "/images/project-covers/orbit-torus.webp",
-            alt: "Wireframe torus illustration"
+            src: "/images/project-screenshots/orbit-front.webp",
+            alt: "Wireframe torus and cube rotating in front of the sphere grid"
+          },
+          {
+            src: "/images/project-screenshots/orbit-rotated.webp",
+            alt: "A second view of the torus and cube after a camera rotation"
           }
         ]
       }
@@ -90,12 +98,16 @@ export const additionalProjects: Project[] = [
     accent: "violet",
     gallery: [
       {
-        title: "Project overview",
-        description: "Cover from the public project repository.",
+        title: "Inside the arena",
+        description: "The browser client running against a local multiplayer server.",
         images: [
           {
-            src: "/images/project-covers/oval-arena.webp",
-            alt: "Oval arena illustration"
+            src: "/images/project-screenshots/arena-training.webp",
+            alt: "First-person view inside the training arena with the player HUD"
+          },
+          {
+            src: "/images/project-screenshots/arena-lobby.webp",
+            alt: "Multiplayer menu for creating or joining a private lobby"
           }
         ]
       }
@@ -123,12 +135,16 @@ export const additionalProjects: Project[] = [
     accent: "amber",
     gallery: [
       {
-        title: "Project overview",
-        description: "Cover from the public project repository.",
+        title: "Sprint planning",
+        description: "The public GitHub milestones and a registration story from the campus event backlog.",
         images: [
           {
-            src: "/images/project-covers/smart-campus.webp",
-            alt: "Campus project sprint board illustration"
+            src: "/images/project-screenshots/campus-sprints.webp",
+            alt: "Sprint milestones for registration, profiles, discovery and notifications"
+          },
+          {
+            src: "/images/project-screenshots/campus-registration.webp",
+            alt: "Registration user story with acceptance criteria, story points and labels"
           }
         ]
       }
@@ -156,12 +172,20 @@ export const additionalProjects: Project[] = [
     accent: "blue",
     gallery: [
       {
-        title: "Project overview",
-        description: "Cover from the public project repository.",
+        title: "Portfolio pages",
+        description: "Desktop views of the site\u2019s landing page, project detail layout and author profile.",
         images: [
           {
-            src: "/images/project-covers/engineering-portfolio.webp",
-            alt: "Adis Huqi portfolio cover"
+            src: "/images/project-screenshots/portfolio-home.webp",
+            alt: "Portfolio landing page with the animated ASIS ride demonstration"
+          },
+          {
+            src: "/images/project-screenshots/portfolio-case-study.webp",
+            alt: "AnticoEvent case study showing the mobile app image gallery"
+          },
+          {
+            src: "/images/project-screenshots/portfolio-about.webp",
+            alt: "About page with software engineering background and project experience"
           }
         ]
       }
