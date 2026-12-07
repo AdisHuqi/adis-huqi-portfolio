@@ -1,14 +1,14 @@
-# Adis Huqi — Portfolio
+![Adis Huqi, software engineer in Albania](media/project-cover.gif)
 
-Static, single-page portfolio built with **React 19, TypeScript 6, Vite 8, and npm**.
-Paper/ink palette with one vermilion accent, Bricolage Grotesque / IBM Plex Mono typography,
-numbered project rows, and an animated ASIS TAXI illustration in the hero
-(`src/RideDemo.tsx`, built on the vendored Stageshow kit in `src/kit`).
-No backend, database, authentication, or contact service is required.
+# Adis Huqi · Software Engineering Portfolio
+
+A selection of work across ride booking, retail software, ticketing and desktop applications. The portfolio is built with React, TypeScript and Vite and includes an animated ASIS TAXI ride demo.
+
+[Visit the portfolio](https://portfolio-dun-rho-ge4xu0cyso.vercel.app) · [View my CV](public/Adis-Huqi-CV.pdf)
 
 ## Setup and local development
 
-Run commands inside `portfolio/` (the folder containing `package.json`).
+Run commands from the repository root.
 Use Node.js **24 LTS** (`.nvmrc`); `package.json` also permits Node 22.12+ in the 22 line.
 The previous Node 18 recommendation was incompatible with this toolchain.
 
@@ -32,9 +32,9 @@ The build runs TypeScript project checks and emits the production site to `dist/
 Preview serves that build locally; it is not a production server. After source
 changes, rebuild before testing preview. There is no unit-test runner configured.
 
-## Deployment (not performed)
+## Static hosting
 
-No existing hosting configuration was present. This is a static site with hash
+This is a static site with hash
 navigation; no API server or application route rewrites are needed.
 
 For a static host with build support, configure:
@@ -50,8 +50,7 @@ For a static host with build support, configure:
 
 Alternatively, run the build locally and upload the **contents** of `dist/` to a
 static web host. Enable HTTPS through the host. Never upload `node_modules`, local
-credentials, or the development server. This source copy has no `.git` directory;
-initialize or import it into your chosen repository if the host deploys from Git.
+credentials, or the development server. 
 
 The default build assumes the site is served at `/`. If deploying beneath a path,
 set Vite's `base` to the actual path (including the trailing slash), or build with:
