@@ -3,10 +3,39 @@ import type { Project, ProjectImage } from "./projects";
 const shot = (file: string, alt: string, caption: string): ProjectImage => ({
   src: `/images/asis-current/${file}.jpg`, alt, caption,
 });
-const website = shot("website-entry", "ASIS TAXI website home with Durrës taxi photography, service navigation and booking action", "Customer website · Home");
-const driverWeb = shot("driver-web-entry", "ASIS Driver website dedicated driver sign-in interface", "Driver website · Sign in");
-const customerApp = shot("customer-app-booking", "ASIS TAXI customer app booking interface at a phone viewport", "Customer app · Booking");
-const driverApp = shot("driver-app-entry", "ASIS Driver app sign-in interface at a phone viewport", "Driver app · Sign in");
+const showcase = (file: string, alt: string, caption: string): ProjectImage => ({
+  src: `/images/asis-showcase/${file}.webp`, alt, caption,
+});
+
+const website = showcase("rider-home", "ASIS TAXI home page with the branded taxi and ride booking action", "Customer website · Home");
+const driverWeb = showcase("driver-login", "Driver sign-in form beside the ASIS Driver introduction", "Driver website · Sign in");
+
+const listingScreens = {
+  customer: [
+    ["Ride tracking", "A passenger follows the assigned taxi on a map"],
+    ["Saved places", "Favourite addresses on the passenger profile"],
+    ["Account controls", "Passenger profile and account settings"],
+  ],
+  driver: [
+    ["Driver workspace", "Driver availability controls and a map of the service area"],
+    ["Profile and settings", "Driver profile, preferences and language controls"],
+    ["Trip messages", "The driver's passenger conversation list"],
+  ],
+};
+
+function listingGallery(app: keyof typeof listingScreens, device: "iPhone" | "iPad") {
+  const name = app === "customer" ? "ASIS TAXI" : "ASIS Driver";
+  return {
+    title: `${device} App Store gallery`,
+    description: `Screenshots from the published ${name} listing for ${device}.`,
+    format: "mobile" as const,
+    images: listingScreens[app].map(([caption, alt], index) =>
+      showcase(`${app}-${device.toLowerCase()}-${index + 1}`, `${alt} on ${device}`, `${device} · ${caption}`)
+    ),
+  };
+}
+const customerListing = listingGallery("customer", "iPhone");
+const driverListing = listingGallery("driver", "iPhone");
 const sharedFrontend = ["TypeScript", "React 19", "Vite", "TanStack Router", "TanStack Query", "Tailwind CSS", "Radix UI"];
 const sharedBackend = ["Supabase", "PostgreSQL", "Row Level Security", "Supabase Realtime", "Deno Edge Functions"];
 const security = "Supabase Auth supplies sessions; database policies and RPCs enforce ownership and role boundaries. Account lifecycle and email-verification gates are shared across clients. Playwright, Vitest and database-focused tests support regression checks for booking, authentication and ride workflows.";
@@ -26,7 +55,7 @@ export const asisProjects: Project[] = [
       { title: "Location and routing", description: "Google Maps, Places and route services support map presentation, address lookup and journey estimates. Driver location is supplied by the driver clients." },
       { title: "Payments and account messages", description: "Server-side Edge Functions connect POK payment and webhook workflows, Clerk email-verification challenges and Resend email delivery. The clients consume the resulting account and payment state through the shared backend." },
     ],
-    gallery: [{title: "Customer website", description: "Fresh desktop captures of the current local website. Signed-in screens use a disposable local account and seeded ride data.", format: "desktop", images: [website, shot("website-booking", "ASIS TAXI website pickup and destination booking screen", "Customer website · Book a ride"), shot("website-rides", "ASIS TAXI customer website ride history using local demonstration data", "Customer website · Ride history")]}, {title: "Website on mobile", description: "The same customer website at a phone viewport, with responsive navigation and content.", format: "mobile", images: [shot("website-mobile", "ASIS TAXI responsive website home on a mobile browser", "Customer website · Mobile layout")]}, {title: "Shared administration", description: "Fresh desktop captures of the current operations console, the administration app for the platform shared by all four products. The console runs from local source with demonstration records; no production data is shown.", format: "desktop", images: [shot("admin-overview", "ASIS TAXI operations console overview with payment, ride, driver and support totals above a fleet-location map of Durrës, using demonstration data", "Operations console · Overview"), shot("admin-rides", "ASIS TAXI operations console rides table with pickup, destination, status, price and payment columns, using demonstration data", "Operations console · Rides"), shot("admin-drivers", "ASIS TAXI operations console drivers and fleet table with vehicle, plate, approval and availability columns and per-driver actions, using demonstration data", "Operations console · Drivers & fleet")]}],
+    gallery: [{title: "Customer website", description: "The live home and services pages, followed by booking and ride history with demo data.", format: "desktop", images: [website, showcase("rider-services", "Taxi services page introducing city rides in Durrës", "Customer website · Services"), shot("website-booking", "ASIS TAXI website pickup and destination booking screen", "Customer website · Book a ride"), shot("website-rides", "ASIS TAXI customer website ride history using local demonstration data", "Customer website · Ride history")]}, {title: "Website on mobile", description: "The same customer website at a phone viewport, with responsive navigation and content.", format: "mobile", images: [showcase("rider-mobile", "ASIS TAXI responsive website home on a mobile browser", "Customer website · Mobile layout")]}, {title: "Shared administration", description: "Desktop views of the operations console, the administration app for the platform shared by all four products. The console runs from local source with demonstration records; no production data is shown.", format: "desktop", images: [shot("admin-overview", "ASIS TAXI operations console overview with payment, ride, driver and support totals above a fleet-location map of Durrës, using demonstration data", "Operations console · Overview"), shot("admin-rides", "ASIS TAXI operations console rides table with pickup, destination, status, price and payment columns, using demonstration data", "Operations console · Rides"), shot("admin-drivers", "ASIS TAXI operations console drivers and fleet table with vehicle, plate, approval and availability columns and per-driver actions, using demonstration data", "Operations console · Drivers & fleet")]}],
   },
   {
     slug: "asis-driver-website", title: "ASIS Driver Website", category: "Driver web application", family: true,
@@ -41,7 +70,7 @@ export const asisProjects: Project[] = [
       {title: "Shared dispatch and conversations", description: "Driver availability, assignment changes and trip actions go through the shared Supabase backend. Customer clients observe the same ride records, and both roles read and send messages within authorized conversations."},
       {title: "Browser location", description: "The web client uses browser location and map integrations. Android foreground-service tracking belongs to the installed driver app and is not a browser capability."},
     ],
-    gallery: [{title: "Driver workspace", description: "Fresh desktop captures from the dedicated driver-web application. Authenticated views use the local test driver.", format: "desktop", images: [driverWeb, shot("driver-web-messages", "ASIS Driver website passenger conversations using local demonstration data", "Driver website · Messages"), shot("driver-web-trip", "ASIS Driver website current-trip workspace with local demonstration data", "Driver website · Fare collection")]}],
+    gallery: [{title: "Driver workspace", description: "Sign-in and password recovery from the live driver website, followed by conversations and fare collection using a demo account.", format: "desktop", images: [driverWeb, showcase("driver-recovery", "Password recovery form on the driver website", "Driver website · Password recovery"), shot("driver-web-messages", "ASIS Driver website passenger conversations using local demonstration data", "Driver website · Messages"), shot("driver-web-trip", "ASIS Driver website current-trip workspace with local demonstration data", "Driver website · Fare collection")]}, {title: "Driver website on mobile", description: "The sign-in form at phone width.", format: "mobile", images: [showcase("driver-mobile", "Driver sign-in form at mobile width", "Driver website · Mobile sign-in")]}],
   },
   {
     slug: "asis-taxi-app", title: "ASIS TAXI App", category: "Customer mobile application", family: true,
@@ -51,9 +80,9 @@ export const asisProjects: Project[] = [
     features: ["Mobile booking with pickup, destination, route and fare information", "Scheduled rides, payment-method selection and promotions", "Active-ride tracking, cancellation, history and reviews", "Passenger–driver messaging and saved addresses", "Account verification, profile and password recovery", "Native push integration and app / deep-link handling", "Safe-area insets, keyboard-aware layouts and English / Albanian support"],
     stack: [...sharedFrontend, "Capacitor 7", "Android", "iOS", "Android Studio / Gradle", "Xcode", ...sharedBackend, "Google Maps Platform", "Firebase Cloud Messaging", "Capacitor Push Notifications", "Capacitor App", "Capacitor Browser", "Capacitor Keyboard", "POK Payments", "Playwright"],
     challenges: "The customer app reuses booking and account contracts while providing its own entry point, session storage and mobile styles. Device insets, keyboards and payment-return links must preserve the active session and ride state.",
-    security, accent: "blue", cover: customerApp, github: "https://github.com/AdisHuqi/asis-taxi",
+    security, accent: "blue", cover: customerListing.images[0], github: "https://github.com/AdisHuqi/asis-taxi",
     connections: [{title: "Native shell, shared platform", description: "Capacitor packages the React frontend. Supabase provides the same customer account, ride and message data as the website; native plugins bridge app events, push notifications, external browser handling and keyboard behavior."}],
-    gallery: [{title: "Customer app interface", description: "Fresh captures of the actual Capacitor app frontend at 390 × 844. Browser captures against local demonstration data; these show the app frontend, not a physical-device capture.", format: "mobile", images: [shot("customer-app-entry", "ASIS TAXI app customer sign-in screen at phone size", "Customer app · Sign in"), customerApp, shot("customer-app-rides", "ASIS TAXI app ride history at phone size with local demonstration data", "Customer app · Ride history")]}],
+    gallery: [customerListing, listingGallery("customer", "iPad"), {title: "Customer app interface", description: "The passenger app frontend at phone width, using a local demo account.", format: "mobile", images: [shot("customer-app-entry", "ASIS TAXI app customer sign-in screen at phone size", "Customer app · Sign in"), shot("customer-app-booking", "Passenger booking screen at phone size", "Customer app · Booking"), shot("customer-app-rides", "ASIS TAXI app ride history at phone size with local demonstration data", "Customer app · Ride history")]}],
   },
   {
     slug: "asis-driver-app", title: "ASIS Driver App", category: "Driver mobile application", family: true,
@@ -63,8 +92,8 @@ export const asisProjects: Project[] = [
     features: ["Driver authentication and role-specific account access", "Online availability and incoming ride workflows", "Active-trip controls from pickup through completion", "Maps, route information and navigation actions", "Passenger messaging, history and fare summaries", "Custom Android foreground location-tracking service", "Push notifications, session restoration and mobile safe-area handling", "English and Albanian interfaces"],
     stack: [...sharedFrontend, "Capacitor 7", "Android", "Java", "Android Studio / Gradle", "Custom Capacitor Plugin", "Android Foreground Service", ...sharedBackend, "Google Maps Platform", "Firebase Cloud Messaging", "Capacitor Push Notifications", "Capacitor App", "Capacitor Browser", "Playwright"],
     challenges: "The custom AsisDriverTracking plugin connects Android location collection with driver availability and Supabase sessions. The frontend coordinates foreground and background behavior while keeping trip actions consistent with the website and customer app.",
-    security, accent: "blue", cover: driverApp, github: "https://github.com/AdisHuqi/asis-driver",
+    security, accent: "blue", cover: driverListing.images[0], github: "https://github.com/AdisHuqi/asis-driver",
     connections: [{title: "Android location bridge", description: "AsisDriverTrackingPlugin and AsisDriverTrackingService connect the Capacitor frontend to Android foreground tracking. Authenticated location updates feed the shared driver state used by dispatch and customer ride views."}, {title: "One driver identity", description: "The app and driver website use the same backend role and trip contracts, with app-specific session storage."}],
-    gallery: [{title: "Driver app interface", description: "Fresh captures of the actual Capacitor driver frontend at 390 × 844 using the local test driver. Browser captures show the app frontend with local demonstration data.", format: "mobile", images: [driverApp, shot("driver-app-messages", "ASIS Driver app conversation list with local demonstration data", "Driver app · Messages"), shot("driver-app-trip", "ASIS Driver app current-trip interface with local demonstration data", "Driver app · Fare collection")]}],
+    gallery: [driverListing, listingGallery("driver", "iPad"), {title: "Driver app interface", description: "The driver app frontend at phone width, showing the demo sign-in, passenger messages and trip controls.", format: "mobile", images: [shot("driver-app-entry", "Driver sign-in screen at phone size", "Driver app · Sign in"), shot("driver-app-messages", "ASIS Driver app conversation list with local demonstration data", "Driver app · Messages"), shot("driver-app-trip", "ASIS Driver app current-trip interface with local demonstration data", "Driver app · Fare collection")]}],
   },
 ];
