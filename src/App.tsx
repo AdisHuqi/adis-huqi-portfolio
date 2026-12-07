@@ -5,7 +5,6 @@ import { profile } from "./data/profile";
 // The hero illustration brings the Stageshow kit with it, so it loads after the page.
 const RideDemo = lazy(() => import("./RideDemo"));
 
-const EMAIL = "huqiadis@gmail.com";
 const CV = "/Adis-Huqi-CV.pdf";
 
 type Route = { page: "home" | "projects" | "about" | "contact" | "detail"; slug?: string };
@@ -150,7 +149,6 @@ export default function App() {
           <a href={profile.githubUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a href={`mailto:${EMAIL}`}>Email</a>
           <Link to="/contact">Contact</Link>
         </div>
       </footer>
@@ -236,12 +234,10 @@ function Home() {
         <div className="wrap">
           <p className="kicker">Start a conversation</p>
           <h2 id="closing-title">Have a product problem worth solving?</h2>
-          <a className="mail" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
+          <a className="mail" href={profile.githubUrl}>View my GitHub profile</a>
           <p className="closing-links">
             <Link to="/contact" className="link">
-              Other ways to reach me <Arrow />
+              Profile and CV <Arrow />
             </Link>
             <a className="link" href={CV} target="_blank" rel="noreferrer">
               CV (PDF) <Arrow out />
@@ -396,17 +392,7 @@ function Contact() {
       <p className="lead">
         If you have a product, workflow, or interface that needs careful engineering, I’d be glad to hear about it.
       </p>
-      <a className="mail" href={`mailto:${EMAIL}`}>
-        {EMAIL}
-      </a>
       <ul className="contact-rows">
-        <li>
-          <a href="tel:+355699661428">
-            <span className="kicker">Phone</span>
-            <span>0699661428</span>
-            <Arrow out />
-          </a>
-        </li>
         <li>
           <a href={profile.githubUrl} target="_blank" rel="noreferrer">
             <span className="kicker">GitHub</span>

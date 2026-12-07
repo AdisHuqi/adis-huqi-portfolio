@@ -124,10 +124,7 @@ in `src/index.css`; the hero illustration's styles are in `src/rideDemo.css`.
 
 - No contact form exists, so no form endpoint, destination, or credentials are
   needed and no message-delivery success is simulated.
-- No email, LinkedIn, or actual CV file was supplied. There is no inactive CV
-  control. To add one later, supply the real file and verify the downloaded file.
-- GitHub is the only supplied external channel. No project live URLs or app-store
-  publication are claimed.
+- The public CV and GitHub profile are linked from the portfolio.
 - Payments and QR validation for AnticoEvent are not verified implementations.
   Datecs integration is described as in progress, not production-ready.
 - No environment variables are required. `.env*`, local keys, build output, and
